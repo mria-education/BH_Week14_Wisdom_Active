@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>BH Week 14 Wisdom Active Learning — Dual Stage</title>
+<style>
+:root{--bg:#f6f1e8;--panel:#fffaf2;--card:#fff;--ink:#241a12;--muted:#6e6258;--line:#ded3c4;--accent:#8b5e34;--accent2:#2f5d50;--soft:#efe3d2;--warn:#fff7ed;--success:#ecfdf5;--danger:#fef2f2;--blue:#eff6ff;--shadow:0 18px 50px rgba(40,28,16,.12);--radius:22px;--font:18px}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:var(--font);line-height:1.62}.app{width:100vw;height:100vh;display:grid;grid-template-columns:345px minmax(0,1fr);overflow:hidden}aside{height:100vh;overflow-y:auto;padding:22px 18px;background:linear-gradient(180deg,#fffaf2,#eee2d2);border-right:1px solid var(--line)}main{height:100vh;overflow-y:auto;padding:34px 44px 90px}.brand,.card,.hero{background:rgba(255,250,242,.96);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.brand{padding:18px;margin-bottom:18px}.course{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}h1{font-size:clamp(2.05rem,4.2vw,4rem);line-height:1.03;letter-spacing:-.045em;margin:8px 0 12px}h2{font-size:clamp(1.55rem,2.6vw,2.45rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}h3{font-size:1.25rem;color:var(--accent2);margin:22px 0 9px}h4{font-size:1.03rem;color:var(--accent);margin:16px 0 7px}p{margin:0 0 14px}.subtitle{font-size:1.04rem;color:var(--muted);max-width:1040px}.lang-row,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lang-row{margin-top:14px}button,select,input,textarea{font:inherit}button{border:0;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--soft);color:var(--ink);font-size:.92rem}button:hover{filter:brightness(.98);box-shadow:0 8px 18px rgba(0,0,0,.08)}button.active,.primary{background:var(--accent2);color:#fff}button.secondary{background:var(--accent);color:#fff}.nav{display:grid;gap:8px;margin:14px 0}.nav button{width:100%;text-align:left;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid var(--line);white-space:normal;line-height:1.35}.nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}.nav small{display:block;font-weight:600;opacity:.82}.progress-wrap{margin:18px 0}.progress-label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:7px}.progress-track{height:9px;background:#dfd2c0;border-radius:999px;overflow:hidden}.progress-bar{height:100%;width:0;background:var(--accent2);transition:.25s}.hero{padding:28px;margin-bottom:20px}.card{padding:24px;margin-bottom:18px;background:rgba(255,255,255,.82)}.grid{display:grid;gap:18px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.pill{display:inline-flex;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--accent2);font-size:.78rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin:0 6px 8px 0}label{display:block;font-weight:900;margin:12px 0 6px}select,input,textarea{width:100%;border:1px solid var(--line);border-radius:18px;padding:13px 14px;background:#fffdf8}textarea{min-height:135px;resize:vertical}.mini{min-height:82px}.muted{color:var(--muted)}.warning{background:var(--warn)}.success{background:var(--success)}.danger{background:var(--danger)}.blue{background:var(--blue)}.promptBox{white-space:normal;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:12px 0}.promptBox p{margin:0 0 13px}.promptBox ul,.promptBox ol{margin:8px 0 14px 1.2rem;padding:0}.promptBox li{margin:4px 0}.questionCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0}.questionLabel{font-weight:900;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em;font-size:.8rem}.displayLine{white-space:pre-wrap;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 14px;color:#3b2a1c}.footerNav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.table{width:100%;border-collapse:collapse;margin:15px 0;background:#fff;border-radius:16px;overflow:hidden}.table th,.table td{border:1px solid var(--line);padding:11px;vertical-align:top}.table th{background:var(--soft);text-align:left}.screen{max-width:1240px;margin:0 auto}.textCard{cursor:pointer;transition:.15s}.textCard:hover{transform:translateY(-2px)}.textCard.active{outline:3px solid var(--accent2);background:#f4fbf7}.toast{position:fixed;right:22px;bottom:22px;background:var(--accent2);color:#fff;padding:12px 16px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;z-index:99}.toast.show{opacity:1;transform:translateY(0)}@media(max-width:1000px){body{overflow:auto}.app{display:block;height:auto;min-height:100vh;overflow:auto}aside{height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{height:auto;overflow:visible;padding:22px 18px 70px}.grid.two,.grid.three{grid-template-columns:1fr}}@media print{aside,.footerNav,.no-print,.toast{display:none!important}.app{display:block}.screen{max-width:none}main{height:auto;overflow:visible;padding:0}.card,.hero{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<div class="app"><aside class="no-print"><div class="brand"><div id="brandCourse" class="course"></div><h2 id="brandTitle"></h2><p id="brandSub" class="subtitle"></p><div class="lang-row"><button id="enBtn" onclick="setLang('en')">EN</button><button id="koBtn" onclick="setLang('ko')">한국어</button></div><div class="progress-wrap"><div class="progress-label"><span id="progressLabel"></span><span id="progressText">0%</span></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div></div><div class="nav" id="nav"></div></aside><main id="main"><div class="screen" id="screen"></div></main></div><div id="toast" class="toast"></div>
+<script>
+const DATA = {
+"meta": {
+  "week": "Week14",
+  "course": "Biblical Hermeneutics",
+  "code": "GEK20070-01",
+  "topic": "Wisdom: Past and Present",
+  "shortTopic": "Wisdom",
+  "school": "Handong Global University · Department of Biblical Studies",
+  "sources": "Gordon D. Fee & Douglas Stuart, Chapter 12 · Grant R. Osborne, Chapter 9",
+  "en": {
+    "course": "GEK20070-01 · Week 14 · Biblical Hermeneutics",
+    "title": "Wisdom: Past and Present",
+    "subtitle": "Learning to read Proverbs, Job, Ecclesiastes, and Song of Songs as formation literature grounded in the fear of the LORD",
+    "orientationTitle": "Student Orientation: Why Wisdom Matters This Week",
+    "orientation": "This week trains students to stop approaching Wisdom literature as a collection of guaranteed formulas and to begin reading it as a formation field shaped by a single governing orientation: the fear of the LORD. Fee & Stuart warn that Wisdom texts are consistently misused when readers extract verses from context, misunderstand ancient terms, or treat poetic guidelines as legal guarantees from God. Osborne deepens this by providing four interpretive tools — note the form, evaluate context, detect hyperbole, apply cross-culturally — that equip students to do the actual work of reading. Together, the two authors produce a reader who is both categorically oriented and procedurally equipped.",
+    "claimTitle": "Weekly Hermeneutical Claim",
+    "claim": "Wisdom literature provides poetic, practical, and speculative guidelines that must be read in context — as genre-specific formation documents grounded in the fear of the LORD — not as scattered, isolated formulas for worldly success. The formation is irreversible: once students see this, they cannot read a proverb as an automatic divine promise without noticing that something is being distorted.",
+    "where": "The relational field of practical everyday choices, unexplained suffering, and intimate relationships — situated within God's created and covenantal order.",
+    "who": "The reader moves from consumer-reader (approaching Wisdom for guaranteed outcomes) to sage: one whose life is oriented around the fear of the LORD, who can sit with unresolved suffering and celebrate God's gifts without formula.",
+    "what": "The transformed practice of formation reading: attending to genre, reading in context, honoring hyperbole, translating cross-culturally, and approaching every proverb as a guideline within God's wisdom — not a contract with guaranteed results."
+  },
+  "ko": {
+    "course": "GEK20070-01 · 14주차 · 성경해석학",
+    "title": "지혜: 과거와 현재",
+    "subtitle": "잠언, 욥기, 전도서, 아가를 주님을 경외함에 뿌리 내린 형성 문학으로 읽기",
+    "orientationTitle": "학생 오리엔테이션: 이번 주 지혜 문학이 왜 중요한가",
+    "orientation": "이번 주는 학생들이 지혜 문학을 보장된 공식 모음집으로 접근하는 습관을 멈추고, 주님을 경외함이라는 하나의 지배적 방향으로 형성된 형성의 장으로 읽기 시작하도록 훈련한다. Fee & Stuart는 독자가 구절을 문맥에서 분리하거나, 고대 용어를 오해하거나, 시적 지침을 하나님의 법적 보증으로 다룰 때 지혜 본문이 지속적으로 남용된다고 경고한다. Osborne은 네 가지 해석 도구—형식 인식, 문맥 평가, 과장법 감지, 문화 간 적용—를 제공하여 실제 읽기 작업을 수행할 수 있도록 한다. 두 저자를 함께 읽으면 범주적으로 지향되고 절차적으로 갖춰진 독자를 양성한다.",
+    "claimTitle": "이번 주 해석학 주장",
+    "claim": "지혜 문학은 문맥 안에서 읽어야 하는 시적, 실천적, 사변적 지침을 제공한다. 이것은 세상적 성공을 위한 단편적이고 고립된 공식이 아니라 주님을 경외함에 뿌리 내린 장르별 형성 문서이다. 형성은 되돌릴 수 없다. 일단 학생들이 이것을 보면, 잠언을 자동적인 신적 약속으로 읽을 때 무언가가 왜곡되고 있다는 것을 알아차리지 않을 수 없게 된다.",
+    "where": "하나님의 창조 질서와 언약 질서 안에 위치한 일상적 선택, 설명할 수 없는 고난, 친밀한 관계의 실천적 관계 장이다.",
+    "who": "독자는 소비자적 독자(보장된 결과를 위해 지혜에 접근하는 사람)에서 지혜자로 이동한다. 지혜자는 주님을 경외함을 중심으로 삶이 방향 지어지고, 해결되지 않은 고난을 감수하며, 공식 없이 하나님의 선물을 기념할 수 있는 사람이다.",
+    "what": "형성적 읽기의 변화된 실천이다. 장르에 주의를 기울이고, 문맥 안에서 읽으며, 과장법을 존중하고, 문화 간에 번역하며, 모든 잠언을 하나님의 지혜 안에 있는 지침—보장된 결과를 가진 계약이 아닌—으로 접근하는 것이다."
+  }
+},
+"scholars": [
+  {
+    "name": "Gordon D. Fee & Douglas Stuart",
+    "en": "Primary guide for reading Wisdom literature by genre category. They warn against extracting verses out of context, misunderstanding terms, and treating proverbial guidelines as legal guarantees. Their three categories — Proverbial, Speculative, Lyric — provide the essential sorting mechanism before interpretation begins.",
+    "ko": "장르 범주로 지혜 문학을 읽도록 돕는 1차 안내자이다. 구절을 문맥에서 분리하거나, 용어를 오해하거나, 잠언 지침을 법적 보증으로 다루는 것을 경계한다. 세 가지 범주—잠언적, 사변적, 서정적—는 해석이 시작되기 전의 필수 분류 체계를 제공한다."
+  },
+  {
+    "name": "Grant R. Osborne",
+    "en": "Secondary guide for wisdom interpretation through the Hermeneutical Spiral. He defines wisdom as 'living life in God's world by God's rules' and provides four procedural tools: note the form, evaluate context, detect hyperbole, apply cross-culturally. He also establishes that Israelite wisdom was thoroughly Yahwistic — never secular — from the beginning.",
+    "ko": "해석학적 나선을 통한 지혜 해석의 2차 안내자이다. 지혜를 '하나님의 세계에서 하나님의 규칙으로 사는 것'으로 정의하고 네 가지 절차 도구를 제공한다: 형식 인식, 문맥 평가, 과장법 감지, 문화 간 적용. 또한 이스라엘의 지혜는 처음부터 철저하게 야훼적이었으며 결코 세속적이지 않았음을 확립한다."
+  },
+  {
+    "name": "Douglas Stuart (sole voice on Wisdom)",
+    "en": "Stuart's key contribution is the definition of wisdom as 'the ability to make godly choices in life' and the redefinition of 'fool' as an infidel who acknowledges no higher authority — not the uneducated. His categorical warnings about Job's comforters and Song of Songs allegorism are essential hermeneutical guardrails.",
+    "ko": "Stuart의 핵심 기여는 지혜를 '인생에서 경건한 선택을 하는 능력'으로 정의하고, '어리석은 자'를 더 높은 권위를 인정하지 않는 불신자—교육받지 못한 사람이 아닌—로 재정의한 것이다. 욥의 위로자들과 아가 알레고리 해석에 대한 그의 범주적 경고는 필수적인 해석학적 가드레일이다."
+  },
+  {
+    "name": "Qoheleth (the Teacher)",
+    "en": "Conversation partner for Ecclesiastes. His sustained meditation on hebel — vapor, futility, breath — is not the book's final word but its argumentative body, designed to drive the reader toward the epilogue's conclusion: Fear God and keep his commandments.",
+    "ko": "전도서의 대화 파트너이다. 헤벨—증기, 헛됨, 숨결—에 대한 그의 지속적인 묵상은 책의 마지막 말이 아니라 독자를 에필로그의 결론으로 이끌도록 설계된 논증의 본문이다: 하나님을 경외하고 그의 명령을 지켜라."
+  }
+],
+"glossary": [
+  {
+    "term": "Wisdom (חָכְמָה)",
+    "en": "Stuart: 'the ability to make godly choices in life.' Osborne: 'living life in God's world by God's rules.' Together: embodied relational navigation within God's created and covenantal order, grounded entirely in the fear of the LORD.",
+    "ko": "Stuart: '인생에서 경건한 선택을 하는 능력.' Osborne: '하나님의 세계에서 하나님의 규칙으로 사는 것.' 함께: 주님을 경외함에 완전히 뿌리 내린, 하나님의 창조 질서와 언약 질서 안에서의 몸으로 구현된 관계적 항해."
+  },
+  {
+    "term": "Fool (אֱוִיל / נָבָל)",
+    "en": "Not the uneducated or cognitively limited person. Stuart's technical definition: 'an infidel who lives life according to selfish, indulgent whims and who acknowledges no higher authority.' Misreading this term distorts every proverb about avoiding fools.",
+    "ko": "교육받지 못하거나 인지 능력이 제한된 사람이 아니다. Stuart의 기술적 정의: '자기 멋대로 사는 불신자로, 더 높은 권위를 인정하지 않는 사람.' 이 용어를 잘못 읽으면 어리석은 자를 피하라는 모든 잠언이 왜곡된다."
+  },
+  {
+    "term": "Proverbial Wisdom",
+    "en": "Stuart's first genre category: brief, memorable maxims concentrating on practical attitudes in everyday life. Key rule: proverbs are guidelines, not legal guarantees from God. They must be read as a collection balanced against all of Scripture.",
+    "ko": "Stuart의 첫 번째 장르 범주: 일상생활에서의 실천적 태도에 집중하는 짧고 기억하기 쉬운 격언. 핵심 규칙: 잠언은 지침이지 하나님의 법적 보증이 아니다. 모든 성경과 균형을 이루는 모음집으로 읽어야 한다."
+  },
+  {
+    "term": "Speculative Wisdom",
+    "en": "Stuart's second genre category: extended dialogue or monologue that wrestles with the great unanswerable questions of human experience. Job and Ecclesiastes both belong here. Their structural frames (prologue/epilogue) are hermeneutically decisive.",
+    "ko": "Stuart의 두 번째 장르 범주: 인간 경험의 위대한 해결 불가능한 질문들과 씨름하는 확장된 대화나 독백. 욥기와 전도서가 모두 여기에 속한다. 그들의 구조적 틀(프롤로그/에필로그)은 해석학적으로 결정적이다."
+  },
+  {
+    "term": "Lyric Wisdom",
+    "en": "Stuart's third genre category: love poetry celebrating human romance and the wise choice of marital and sexual fidelity. Song of Songs belongs here. Early allegorical readings (mandated by an AD 550 council) distort this genre.",
+    "ko": "Stuart의 세 번째 장르 범주: 인간의 로맨스와 결혼 및 성적 신실함의 지혜로운 선택을 기념하는 연애시. 아가가 여기에 속한다. 초기 알레고리 해석(AD 550년 공의회에서 강제됨)은 이 장르를 왜곡한다."
+  },
+  {
+    "term": "Hebel (הֶבֶל)",
+    "en": "Literally 'vapor' or 'breath' — wisp of air. Qoheleth's signature term in Ecclesiastes, appearing 37 times. It names the futility, transience, and meaninglessness of life 'under the sun' viewed from a purely mortal vantage point.",
+    "ko": "문자적으로 '증기' 또는 '숨결' — 공기의 실오라기. 전도서에서 37번 등장하는 전도자의 특징적 용어. 순수하게 필사적인 관점에서 바라본 '태양 아래' 삶의 헛됨, 덧없음, 무의미함을 명명한다."
+  },
+  {
+    "term": "Hermeneutical Spiral",
+    "en": "Osborne's governing method: an open-ended movement from the horizon of the text (what it meant) to the horizon of the reader (what it means), with the reader returning to the text changed by application. The spiral does not end — it deepens.",
+    "ko": "Osborne의 지배적 방법: 본문의 지평(그것이 의미했던 것)에서 독자의 지평(그것이 의미하는 것)으로의 열린 움직임이며, 독자는 적용에 의해 변화되어 본문으로 돌아온다. 나선은 끝나지 않는다 — 더 깊어진다."
+  },
+  {
+    "term": "Fear of the LORD",
+    "en": "The foundational orientation of all biblical wisdom — not cowering terror but reverential, covenant-shaped obedience to God. For Osborne, it is the milieu within which all genuine wisdom operates. Stuart grounds the entire category of wisdom here.",
+    "ko": "모든 성경 지혜의 기초 지향 — 두려워 떠는 공포가 아니라 공경적이고 언약 형태의 하나님에 대한 순종. Osborne에게 그것은 모든 진정한 지혜가 작동하는 환경이다. Stuart는 지혜의 전체 범주를 여기에 근거 짓는다."
+  },
+  {
+    "term": "Hyperbole",
+    "en": "Osborne: deliberate exaggeration or overstatement to drive home a principle memorably. Wisdom sayings use hyperbole because they prioritize rhetorical force over technical precision. Treating hyperbole as a precise legal code produces prosperity-gospel misreadings.",
+    "ko": "Osborne: 원칙을 기억하기 쉽게 강조하기 위한 의도적 과장이나 과대 표현. 지혜의 말씀은 기술적 정확성보다 수사적 힘을 우선시하기 때문에 과장법을 사용한다. 과장법을 정확한 법전으로 다루면 번영 복음적 오독이 생긴다."
+  },
+  {
+    "term": "How Meaning Moves",
+    "en": "Student-facing scaffold: TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace movement before writing contemporary application.",
+    "ko": "학생용 통합 스캐폴드: 본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 현대 적용을 쓰기 전에 움직임을 추적하라."
+  },
+  {
+    "term": "Formation Permanence",
+    "en": "Once a student sees the structural, literary, and theological character of Wisdom literature through this week's lens, they can no longer read a proverb as an automatic divine promise without noticing the distortion. The perceptual shift is irreversible.",
+    "ko": "일단 학생이 이번 주 렌즈를 통해 지혜 문학의 구조적, 문학적, 신학적 특성을 보면, 왜곡이 일어나고 있다는 것을 알아차리지 않고 잠언을 자동적인 신적 약속으로 읽을 수 없게 된다. 지각의 전환은 되돌릴 수 없다."
+  }
+],
+"modules": [
+  {
+    "id": "m1",
+    "en": {
+      "title": "M1 — What Is Wisdom? Reframing the Question",
+      "ask": "Why do modern readers consistently misuse Wisdom literature?",
+      "student": "Both Stuart and Osborne agree: the misuse of Wisdom literature follows a predictable pattern. Readers extract verses from context, misunderstand ancient technical terms, and treat poetic guidelines as ironclad promises from God. Before we can read these texts well, we need to understand what wisdom actually is — and what it is not.",
+      "body": [
+        "Stuart's definition is precise: wisdom is 'the ability to make godly choices in life.' It has nothing to do with IQ, educational achievement, or natural cleverness. Its foundation is the fear of the LORD — a reverential, covenant-shaped obedience to God that provides the governing orientation from which wise choices flow.",
+        "Osborne deepens this with his definition: wisdom is 'living life in God's world by God's rules.' This shifts the emphasis from agency alone (Stuart's 'choices') to location: wisdom is about inhabiting a particular world according to a particular order. Together, the two definitions describe wisdom as embodied relational navigation within God's created and covenantal order.",
+        "The 'fool' (Heb. אֱוִיל / נָבָל) in Proverbs is not the uneducated or cognitively limited person. Stuart is explicit: a fool is 'an infidel who lives life according to selfish, indulgent whims and who acknowledges no higher authority.' Misreading this single term can produce significant pastoral harm when Proverbs are applied carelessly."
+      ],
+      "check": [
+        "What is the difference between Stuart's definition of wisdom ('ability to make godly choices') and Osborne's definition ('living in God's world by God's rules')? What does each emphasize?",
+        "Why is misreading the term 'fool' in Proverbs pastorally dangerous?"
+      ],
+      "guide": "The two definitions are not competing — they are complementary. Choice without location produces arbitrary pragmatism; location without choice produces fatalism. Wisdom is both: embodied navigation within God's world, grounded in the fear of the LORD."
+    },
+    "ko": {
+      "title": "M1 — 지혜란 무엇인가? 질문 재정향",
+      "ask": "현대 독자들은 왜 지혜 문학을 지속적으로 남용하는가?",
+      "student": "Stuart와 Osborne 모두 동의한다: 지혜 문학의 남용은 예측 가능한 패턴을 따른다. 독자들은 구절을 문맥에서 분리하고, 고대 기술 용어를 오해하며, 시적 지침을 하나님의 철통 같은 약속으로 다룬다. 이 본문들을 잘 읽기 전에, 우리는 지혜가 실제로 무엇인지—그리고 무엇이 아닌지—를 이해해야 한다.",
+      "body": [
+        "Stuart의 정의는 정확하다: 지혜는 '인생에서 경건한 선택을 하는 능력'이다. IQ, 학력, 타고난 영리함과는 아무 관계가 없다. 그 기초는 주님을 경외함이다 — 경건한 선택이 흘러나오는 지배적 방향을 제공하는 공경적이고 언약 형태의 하나님에 대한 순종이다.",
+        "Osborne은 그의 정의로 이것을 심화한다: 지혜는 '하나님의 세계에서 하나님의 규칙으로 사는 것'이다. 이것은 행위만(Stuart의 '선택')에서 위치로 강조점을 이동한다: 지혜는 특정 질서에 따라 특정 세계에 거주하는 것에 관한 것이다. 함께, 두 정의는 지혜를 하나님의 창조 질서와 언약 질서 안에서의 몸으로 구현된 관계적 항해로 설명한다.",
+        "잠언의 '어리석은 자'(히. אֱוִיל / נָבָל)는 교육받지 못하거나 인지 능력이 제한된 사람이 아니다. Stuart는 명확히 한다: 어리석은 자는 '자기 멋대로의 이기적인 충동에 따라 살며 더 높은 권위를 인정하지 않는 불신자'이다. 이 단일 용어를 잘못 읽으면 잠언이 부주의하게 적용될 때 심각한 목회적 해를 끼칠 수 있다."
+      ],
+      "check": [
+        "Stuart의 지혜 정의('경건한 선택을 하는 능력')와 Osborne의 정의('하나님의 세계에서 하나님의 규칙으로 사는 것')의 차이는 무엇인가? 각각 무엇을 강조하는가?",
+        "잠언에서 '어리석은 자'라는 용어를 잘못 읽는 것이 왜 목회적으로 위험한가?"
+      ],
+      "guide": "두 정의는 경쟁하지 않는다 — 서로 보완적이다. 위치 없는 선택은 자의적 실용주의를 낳고, 선택 없는 위치는 운명론을 낳는다. 지혜는 둘 다이다: 주님을 경외함에 뿌리 내린 하나님의 세계 안에서의 몸으로 구현된 항해."
+    }
+  },
+  {
+    "id": "m2",
+    "en": {
+      "title": "M2 — Proverbial Wisdom: Guidelines, Not Guarantees",
+      "ask": "What is the hermeneutical error of reading a proverb as a legal guarantee?",
+      "student": "Stuart's most important warning about Proverbs is this: proverbs are guidelines, not legal guarantees from God. They are expressed in poetry — using parallelism, metaphor, and compression — because their purpose is to be memorable. That very quality of compression means they cannot function as exhaustive, absolute, legally binding promises.",
+      "body": [
+        "The paradigm case is Proverbs 16:3: 'Commit to the LORD whatever you do, and your plans will succeed.' This does not mean that any plan prefaced with a prayer will automatically produce the desired outcome. 'Succeed' means succeed according to God's definition of success — not the planner's. The surrounding verses (especially v.9: 'the LORD establishes their steps') provide the corrective cluster the verse-extractor misses.",
+        "Proverbs must be read as a collection, balanced against the whole of Scripture. They also require cultural translation: when Proverbs refers to 'the king,' the modern interpreter must identify the analogous figure of maximum social authority in today's world and translate accordingly.",
+        "Osborne adds: proverbs use deliberate hyperbole — conscious exaggeration to drive home a principle memorably. When Proverbs 3:9–10 says 'your barns will be filled to overflowing,' this is not a precise economic promise. It is hyperbolic instruction about generosity. Treating it as a legal code produces prosperity-gospel misreadings."
+      ],
+      "check": [
+        "A student claims Proverbs 16:3 guarantees that God will make any plan succeed if they pray before committing to it. What hermeneutical error are they making — and what does Proverbs 16:9 contribute to correcting it?",
+        "What is the difference between receiving a proverb as a formation guideline and receiving it as a legal guarantee?"
+      ],
+      "guide": "The proverb says: this is generally how things tend to go in God's world. It does not say: this is what will happen in every specific situation regardless of circumstances. Reading the cluster, not just the extracted verse, is the first line of defense against misapplication."
+    },
+    "ko": {
+      "title": "M2 — 잠언적 지혜: 지침이지 보증이 아니다",
+      "ask": "잠언을 법적 보증으로 읽는 해석학적 오류는 무엇인가?",
+      "student": "잠언에 대한 Stuart의 가장 중요한 경고는 이것이다: 잠언은 하나님의 법적 보증이 아니라 지침이다. 그것들은 기억하기 위한 목적으로 평행법, 은유, 압축을 사용하는 시로 표현된다. 바로 그 압축의 특질이 그것들이 망라적이고 절대적이며 법적 구속력 있는 약속으로 기능할 수 없음을 의미한다.",
+      "body": [
+        "패러다임 사례는 잠언 16:3이다: '네 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라.' 이것은 기도로 시작된 어떤 계획이든 자동으로 원하는 결과를 낳을 것이라는 의미가 아니다. '이루어지리라'는 계획자의 정의가 아닌 하나님의 성공 정의에 따라 이루어짐을 의미한다. 주변 구절들(특히 9절: '사람이 마음으로 자기의 길을 계획할지라도 그의 걸음을 인도하시는 이는 여호와시니라')은 절 추출자가 놓치는 수정적 무리를 제공한다.",
+        "잠언은 모음집으로, 모든 성경과 균형을 이루어 읽어야 한다. 또한 문화적 번역이 필요하다: 잠언이 '왕'을 언급할 때, 현대 해석자는 오늘날의 세계에서 최대 사회적 권위의 유사한 인물을 확인하고 그에 맞게 번역해야 한다.",
+        "Osborne은 덧붙인다: 잠언은 의도적 과장법—원칙을 기억하기 쉽게 강조하기 위한 의식적 과장—을 사용한다. 잠언 3:9–10이 '네 창고가 가득히 차고'라고 말할 때, 이것은 정확한 경제적 약속이 아니다. 그것은 너그러움에 관한 과장된 교훈이다. 그것을 법전으로 다루면 번영 복음적 오독이 생긴다."
+      ],
+      "check": [
+        "학생이 잠언 16:3이 기도로 헌신한다면 하나님이 어떤 계획이든 성공하게 할 것을 보장한다고 주장한다. 그들이 저지르는 해석학적 오류는 무엇이며, 잠언 16:9이 그것을 교정하는 데 어떻게 기여하는가?",
+        "잠언을 형성 지침으로 받는 것과 법적 보증으로 받는 것의 차이는 무엇인가?"
+      ],
+      "guide": "잠언은 말한다: 이것이 일반적으로 하나님의 세계에서 일들이 흘러가는 방식이다. 모든 특정 상황에서 상관없이 일어날 일이라는 말이 아니다. 추출된 구절만이 아닌 무리를 읽는 것이 오용에 대한 첫 번째 방어선이다."
+    }
+  },
+  {
+    "id": "m3",
+    "en": {
+      "title": "M3 — Job: The Frame Changes Everything",
+      "ask": "Why must the prologue-epilogue frame govern every reading of Job's dialogues?",
+      "student": "The book of Job is built on a structural trap for the unwary reader. Without the prologue (chapters 1–2) and epilogue (chapter 42), the dialogues between Job and his three comforters appear to be a straightforward debate about suffering and sin. With the frame, they become something entirely different: a book designed to condemn the comforters' theology.",
+      "body": [
+        "The prologue takes the reader behind the scenes into a divine council where God permits Job's testing for reasons completely unrelated to personal sin. Job is described as 'blameless and upright.' This information is given to the reader but never to Job. This narrative asymmetry is itself a hermeneutical instruction: the reader now knows something the comforters do not.",
+        "Stuart is explicit: do not quote Job's comforters (Eliphaz, Bildad, Zophar) as speaking divine truth. Their theology — that suffering is always the direct result of personal sin — is the foil the entire book is designed to expose and condemn. God's own verdict in Job 42 confirms this: they 'did not speak what is right.'",
+        "The divine speech from the whirlwind (Job 38–41) does not explain Job's suffering. Instead, it relocates Job within a cosmic reality far larger than any theodicy can contain. This is wisdom pedagogy at its most radical: the answer to the great question of suffering is not a theological explanation but a theophany — a repositioning within the presence of the Creator."
+      ],
+      "check": [
+        "Why is it hermeneutically irresponsible to preach Eliphaz's theology (Job 5:17: 'Blessed is the one whom God corrects') as direct divine guidance without the frame?",
+        "How does God's response in Job 38–41 function differently from a theodicy — and what does this suggest about how communities should accompany unexplained suffering?"
+      ],
+      "guide": "The comforters' theology sounds reasonable in isolation. It is precisely because it sounds reasonable that the book of Job exists: to prevent the church from making Job's friends' error pastoral policy. The prologue is not background information — it is the hermeneutical key."
+    },
+    "ko": {
+      "title": "M3 — 욥기: 틀이 모든 것을 바꾼다",
+      "ask": "왜 프롤로그-에필로그 틀이 욥의 모든 대화 읽기를 지배해야 하는가?",
+      "student": "욥기는 부주의한 독자를 위한 구조적 함정 위에 세워져 있다. 프롤로그(1–2장)와 에필로그(42장) 없이, 욥과 세 위로자 사이의 대화는 고난과 죄에 관한 단순한 토론처럼 보인다. 틀과 함께, 그것들은 완전히 다른 것이 된다: 위로자들의 신학을 정죄하기 위해 설계된 책.",
+      "body": [
+        "프롤로그는 독자를 막후로 데려가 하나님이 개인적 죄와 완전히 무관한 이유로 욥의 시험을 허락하는 신성한 회의 장면으로 안내한다. 욥은 '흠이 없고 정직하다'고 묘사된다. 이 정보는 독자에게 주어지지만 욥에게는 주어지지 않는다. 이 서사적 비대칭 자체가 해석학적 지시이다: 독자는 이제 위로자들이 모르는 것을 안다.",
+        "Stuart는 명확히 한다: 욥의 위로자들(엘리바스, 빌닷, 소발)이 신성한 진리를 말하는 것처럼 인용하지 말라. 그들의 신학—고난은 항상 개인적 죄의 직접적 결과이다—은 전체 책이 드러내고 정죄하기 위해 설계된 배경이다. 욥기 42장에서 하나님의 자체 판결이 이것을 확인한다: 그들은 '옳지 않게 말하였느니라.'",
+        "폭풍 속에서의 신성한 연설(욥기 38–41)은 욥의 고난을 설명하지 않는다. 대신, 그것은 어떤 신정론도 담을 수 없을 만큼 훨씬 큰 우주적 현실 안에 욥을 재위치시킨다. 이것은 가장 근본적인 지혜 교육이다: 고난의 큰 질문에 대한 답은 신학적 설명이 아니라 신현—창조자의 임재 안에서의 재위치—이다."
+      ],
+      "check": [
+        "엘리바스의 신학(욥기 5:17: '하나님께 징계 받는 자에게 복이 있나니')을 틀 없이 직접적인 신성한 지침으로 설교하는 것이 왜 해석학적으로 무책임한가?",
+        "욥기 38–41에서 하나님의 응답은 신정론과 어떻게 다르게 기능하는가 — 그리고 이것은 공동체가 설명할 수 없는 고난에 어떻게 동행해야 하는지에 대해 무엇을 시사하는가?"
+      ],
+      "guide": "위로자들의 신학은 고립적으로 보면 합리적으로 들린다. 그것이 합리적으로 들리기 때문에 정확히 욥기가 존재한다: 교회가 욥의 친구들의 오류를 목회 정책으로 만드는 것을 막기 위해. 프롤로그는 배경 정보가 아니다 — 그것은 해석학적 열쇠이다."
+    }
+  },
+  {
+    "id": "m4",
+    "en": {
+      "title": "M4 — Ecclesiastes: Reading the Frame Before the Body",
+      "ask": "How does the epilogue change the meaning of everything Qoheleth says?",
+      "student": "Ecclesiastes is a structurally sophisticated book that uses a sustained meditation on hebel — vapor, futility, breath — as an argumentative strategy to drive the reader toward a single, decisive conclusion. That conclusion is not found in the body of the book. It is in the epilogue: 'Fear God and keep his commandments' (12:13).",
+      "body": [
+        "The word hebel appears 37 times in Ecclesiastes. Literally it means 'vapor' or 'breath' — a wisp of air that dissipates instantly. Qoheleth uses it to name the futility of all human projects when viewed from a purely mortal vantage point: under the sun, wisdom, pleasure, labor, legacy — all dissolve into vapor because death is the great equalizer.",
+        "Stuart warns that reading Ecclesiastes without its frame makes it appear to be a schizophrenic book promoting pessimistic hedonism. Osborne agrees: the pessimistic statements are a foil — they show the emptiness of life apart from God. The book is designed to deprive readers of every substitute foundation until only the fear of the LORD remains. The epilogue is not a late addition; it is the theological verdict the entire discourse has been building toward.",
+        "Osborne's hermeneutical principle: context is paramount. The epilogue (12:9–14) is the theological key. Before applying any verse from Qoheleth's discourse, ask: does this come from the voice the book is designed to guide us beyond, or from the frame that tells us where to stand?"
+      ],
+      "check": [
+        "Why can't Ecclesiastes 1:2 ('Meaningless! Meaningless! ... Everything is meaningless!') be read as the book's final theological position?",
+        "What does reading the frame before the body require of the interpreter — and how does it change the pastoral use of Ecclesiastes with someone experiencing deep despair?"
+      ],
+      "guide": "Qoheleth's meditation is not nihilism dressed in religious language. It is carefully constructed argument: expose every human foundation as vapor, so that only the fear of God remains standing. The epilogue is the destination the meditation has been pointing toward from the beginning."
+    },
+    "ko": {
+      "title": "M4 — 전도서: 본문 전에 틀 읽기",
+      "ask": "에필로그는 전도자가 말하는 모든 것의 의미를 어떻게 바꾸는가?",
+      "student": "전도서는 독자를 단일하고 결정적인 결론으로 이끌기 위한 논증 전략으로 헤벨—증기, 헛됨, 숨결—에 대한 지속적인 묵상을 사용하는 구조적으로 정교한 책이다. 그 결론은 책의 본문에 없다. 에필로그에 있다: '하나님을 경외하고 그의 명령들을 지킬지어다'(12:13).",
+      "body": [
+        "헤벨이라는 단어는 전도서에 37번 등장한다. 문자적으로 그것은 '증기' 또는 '숨결'을 의미한다 — 즉시 흩어지는 공기 실오라기. 전도자는 그것을 사용하여 순수하게 필사적인 관점에서 볼 때 모든 인간 사업의 헛됨을 명명한다: 태양 아래에서, 지혜, 즐거움, 노동, 유산 — 모두 증기로 사라진다. 죽음이 위대한 평등자이기 때문이다.",
+        "Stuart는 전도서를 틀 없이 읽으면 비관적 향락주의를 촉진하는 정신분열적 책처럼 보인다고 경고한다. Osborne도 동의한다: 비관적 진술들은 배경이다 — 그것들은 하나님을 떠난 삶의 공허함을 보여준다. 책은 오직 주님을 경외함만이 남을 때까지 독자를 모든 대체 기초로부터 박탈하도록 설계되었다. 에필로그는 후기 추가물이 아니다; 그것은 전체 담론이 향해 구축해온 신학적 판결이다.",
+        "Osborne의 해석학적 원칙: 문맥이 최우선이다. 에필로그(12:9–14)는 신학적 열쇠이다. 전도자의 담론에서 어떤 구절을 적용하기 전에, 물어라: 이것이 책이 우리를 인도하도록 설계된 목소리에서 오는가, 아니면 우리에게 어디에 서야 하는지 말해주는 틀에서 오는가?"
+      ],
+      "check": [
+        "전도서 1:2 ('헛되고 헛되며 헛되고 헛되니 모든 것이 헛되도다!')가 왜 책의 최종 신학적 입장으로 읽혀질 수 없는가?",
+        "본문 전에 틀을 읽는 것은 해석자에게 무엇을 요구하는가 — 그리고 그것은 깊은 절망을 경험하는 누군가와 함께 전도서를 목회적으로 사용하는 것을 어떻게 바꾸는가?"
+      ],
+      "guide": "전도자의 묵상은 종교적 언어를 입은 허무주의가 아니다. 그것은 신중하게 구성된 논증이다: 오직 하나님을 경외함만이 서 있을 때까지 모든 인간 기초를 증기로 드러내라. 에필로그는 묵상이 처음부터 가리키고 있던 목적지이다."
+    }
+  },
+  {
+    "id": "m5",
+    "en": {
+      "title": "M5 — Song of Songs: Lyric Wisdom and Embodied Love",
+      "ask": "Why must Song of Songs not be allegorized — and what does it actually celebrate?",
+      "student": "Song of Songs has one of the longest histories of interpretive distortion in the Bible. An early church council in AD 550 prohibited any interpretation other than the allegorical one: the book is about Christ's love for the Church. Stuart and Osborne both argue that this tradition distorts the text's plain meaning and its formation function.",
+      "body": [
+        "Stuart categorizes Song of Songs as 'lyric wisdom' — a ballad form celebrating 'the wise choice of marital and sexual fidelity.' The book is explicitly and literally a celebration of erotic human love within the covenant structure of marriage. The explicit celebration of sexuality that made early interpreters uncomfortable was not an error to be corrected; it was the intended content.",
+        "Osborne's method requires noting the form: Song of Songs is lyric poetry. Read it as lyric — with attention to its imagery (flowers, vineyards, pastoral scenes), its sensory world (smell, taste, touch, sight), and its cultural resonances. The images point and move; they should not be frozen into doctrinal propositions about Christ and the Church.",
+        "The restraint refrain — 'Do not arouse or awaken love until it so desires' (2:7; 3:5; 8:4) — appears at moments of peak desire and praise. Its placement within the lyric is itself a wisdom instruction: desire is a gift to be cultivated within covenant, not merely gratified on demand. The book honors both delight and restraint as covenantal wisdom."
+      ],
+      "check": [
+        "What hermeneutical principle justifies reading Song of Songs as a literal celebration of human love rather than as an allegory of Christ and the Church?",
+        "How does the restraint refrain (2:7; 3:5; 8:4) function as a wisdom instruction within an explicitly erotic lyric?"
+      ],
+      "guide": "The formation this text offers is not primarily doctrinal. It is formational in a different register: it gives covenant communities authorized language for the experience of embodied love — delight, desire, beauty, and the discipline of waiting. These are not lesser spiritual realities. They are the territory of lyric wisdom."
+    },
+    "ko": {
+      "title": "M5 — 아가: 서정적 지혜와 몸으로 구현된 사랑",
+      "ask": "왜 아가는 알레고리로 해석되면 안 되는가 — 그것은 실제로 무엇을 기념하는가?",
+      "student": "아가는 성경에서 가장 긴 해석적 왜곡의 역사 중 하나를 가지고 있다. AD 550년 초기 교회 공의회는 알레고리 해석 외의 어떤 해석도 금지했다: 책은 교회에 대한 그리스도의 사랑에 관한 것이다. Stuart와 Osborne 모두 이 전통이 본문의 평이한 의미와 그 형성 기능을 왜곡한다고 주장한다.",
+      "body": [
+        "Stuart는 아가를 '서정적 지혜'로 분류한다 — '결혼과 성적 신실함의 지혜로운 선택'을 기념하는 발라드 형식. 책은 결혼의 언약 구조 안에서의 에로틱한 인간 사랑의 명시적이고 문자적인 기념이다. 초기 해석자들을 불편하게 만든 성적인 것의 명시적 기념은 수정되어야 할 오류가 아니었다; 그것이 의도된 내용이었다.",
+        "Osborne의 방법은 형식을 인식하도록 요구한다: 아가는 서정 시이다. 그것의 이미지(꽃, 포도원, 목가적 장면), 감각 세계(냄새, 맛, 촉각, 시각), 문화적 공명에 주의를 기울이면서 서정시로 읽어라. 이미지들은 가리키고 움직인다; 그것들을 그리스도와 교회에 관한 교리 명제로 얼려서는 안 된다.",
+        "절제의 후렴 — '사랑하는 자들아 내가 노루와 들사슴을 두고 너희에게 부탁한다 사랑이 원하기 전에는 깨우지 말며 일으키지 말지니라'(2:7; 3:5; 8:4) — 는 최고조의 욕망과 찬양의 순간에 등장한다. 서정시 안에서의 그 배치는 그 자체로 지혜 교훈이다: 욕망은 수요에 따라 단순히 충족되는 것이 아니라 언약 안에서 길러져야 할 선물이다. 책은 기쁨과 절제 모두를 언약적 지혜로 존중한다."
+      ],
+      "check": [
+        "아가를 그리스도와 교회의 알레고리가 아닌 인간 사랑의 문자적 기념으로 읽는 것을 정당화하는 해석학 원칙은 무엇인가?",
+        "절제의 후렴(2:7; 3:5; 8:4)은 명시적으로 에로틱한 서정시 안에서 지혜 교훈으로 어떻게 기능하는가?"
+      ],
+      "guide": "이 본문이 제공하는 형성은 주로 교리적이지 않다. 그것은 다른 register에서 형성적이다: 언약 공동체에게 몸으로 구현된 사랑의 경험—기쁨, 욕망, 아름다움, 기다림의 훈련—을 위한 공인된 언어를 준다. 이것들은 더 낮은 영적 현실이 아니다. 그것들은 서정적 지혜의 영역이다."
+    }
+  },
+  {
+    "id": "m6",
+    "en": {
+      "title": "M6 — Osborne's Four Methods: Procedure for Reading Wisdom",
+      "ask": "What four interpretive tools does Osborne provide for Wisdom literature?",
+      "student": "Fee & Stuart provide the categorical framework (Proverbial / Speculative / Lyric) that tells you what kind of text you are holding. Osborne provides the procedural tools that tell you how to work through that text once you have identified its genre. The four methods together constitute a complete interpretive toolkit for Wisdom literature.",
+      "body": [
+        "Method 1: Note the Form. Is it a proverb (brief generalization formulated to be memorable)? An admonition (command followed by a motivation clause)? A dialogue designed to present a view that will be refuted? A lyric ballad? Each form has its own rules and its own limits. Misidentifying the form is the first step toward misreading the text.",
+        "Method 2: Evaluate the Importance of Context. In Proverbs 10–29, the immediate context is somewhat less determinative — though even here, proverb clusters often illuminate each other. But in Job and Ecclesiastes, context is structurally decisive. The epilogue of Ecclesiastes (12:9–14) and the prologue of Job (1–2) are hermeneutical keys without which the body of each book is systematically misread.",
+        "Methods 3 & 4: Detect Hyperbole, and Apply Cross-Culturally. Wisdom sayings are designed to be remembered, so they prefer rhetorical force over technical precision. Proverbs 3:9–10 is hyperbolic instruction about generosity — not a guaranteed economic formula. And ancient cultural imagery (tying a stone in a sling, living on a corner of the roof) must be translated to analogous modern situations to preserve the principle: 'putting a bullet in a gun,' 'living in the attic.' The translation is how the text reaches the present."
+      ],
+      "check": [
+        "Walk through Osborne's four methods as applied to Proverbs 26:8 ('Like tying a stone in a sling is the giving of honor to a fool'). What form is it? What context matters? Is there hyperbole? What is the cross-cultural translation?",
+        "Why is Method 2 (context) especially critical for Job and Ecclesiastes in a way it is not for an individual proverb in chapters 10–29?"
+      ],
+      "guide": "Fee & Stuart give you the map (three genre categories). Osborne gives you the compass (four procedural methods). You need both. A reader who knows the categories but lacks the procedural tools will still misread. A reader with the tools but without categorical clarity will apply them to the wrong kind of text."
+    },
+    "ko": {
+      "title": "M6 — Osborne의 네 가지 방법: 지혜 읽기의 절차",
+      "ask": "Osborne이 지혜 문학을 위해 제공하는 네 가지 해석 도구는 무엇인가?",
+      "student": "Fee & Stuart는 당신이 어떤 종류의 본문을 가지고 있는지 알려주는 범주 틀(잠언적/사변적/서정적)을 제공한다. Osborne은 장르를 식별한 후 그 본문을 어떻게 다룰지 알려주는 절차 도구를 제공한다. 네 가지 방법은 함께 지혜 문학을 위한 완전한 해석 도구 세트를 구성한다.",
+      "body": [
+        "방법 1: 형식 인식. 그것이 잠언인가(기억하기 쉽게 형성된 짧은 일반화)? 훈계인가(동기 절이 따르는 명령)? 반박될 관점을 제시하기 위해 설계된 대화인가? 서정 발라드인가? 각 형식에는 고유한 규칙과 고유한 한계가 있다. 형식을 잘못 식별하는 것이 본문을 잘못 읽는 첫 번째 단계이다.",
+        "방법 2: 문맥의 중요성 평가. 잠언 10–29장에서, 직접적인 문맥은 다소 덜 결정적이다 — 하지만 여기서도 잠언 무리들은 종종 서로를 밝혀준다. 그러나 욥기와 전도서에서, 문맥은 구조적으로 결정적이다. 전도서의 에필로그(12:9–14)와 욥기의 프롤로그(1–2장)는 그것 없이는 각 책의 본문이 체계적으로 잘못 읽히는 해석학적 열쇠이다.",
+        "방법 3 & 4: 과장법 감지 및 문화 간 적용. 지혜의 말씀은 기억되도록 설계되어, 기술적 정확성보다 수사적 힘을 선호한다. 잠언 3:9–10은 너그러움에 관한 과장된 교훈이다 — 보장된 경제 공식이 아니다. 그리고 고대 문화적 이미지(물매에 돌을 매는 것, 지붕 모퉁이에 사는 것)는 원칙을 보존하기 위해 유사한 현대 상황으로 번역되어야 한다: '총에 총알을 넣는 것,' '다락방에 사는 것.' 번역이 본문이 현재에 도달하는 방법이다."
+      ],
+      "check": [
+        "잠언 26:8('미련한 자에게 영예를 주는 것은 돌을 물매에 매는 것과 같으니라')에 적용되는 Osborne의 네 가지 방법을 다루어 보라. 어떤 형식인가? 어떤 문맥이 중요한가? 과장법이 있는가? 문화 간 번역은 무엇인가?",
+        "왜 방법 2(문맥)가 10–29장의 개별 잠언에 그렇지 않은 방식으로 욥기와 전도서에 특히 중요한가?"
+      ],
+      "guide": "Fee & Stuart는 지도를 준다(세 가지 장르 범주). Osborne은 나침반을 준다(네 가지 절차 방법). 당신은 둘 다 필요하다. 범주를 알지만 절차 도구가 없는 독자는 여전히 잘못 읽을 것이다. 범주적 명확성 없이 도구를 가진 독자는 잘못된 종류의 본문에 그것들을 적용할 것이다."
+    }
+  },
+  {
+    "id": "m7",
+    "en": {
+      "title": "M7 — Integration and Formation Permanence",
+      "ask": "What kind of reader does this week's hermeneutical work form?",
+      "student": "Fee & Stuart and Osborne are working the same problem from different angles. Reading both together gives a student something neither author provides alone: categorical clarity combined with procedural depth. And at the end of this week, a formational threshold has been crossed that cannot be undone.",
+      "body": [
+        "The two authors agree on four essentials: Wisdom is thoroughly theological — grounded in the fear of the LORD, not secular pragmatism. Proverbs are guidelines, not automatic guarantees. Job's comforters must not be quoted as divine truth. Song of Songs celebrates actual human love, not an allegory for something else. On these four points, the authors form a strong consensus.",
+        "Their productive difference lies in emphasis: Stuart foregrounds agency (godly choices), Osborne foregrounds location (God's world, God's rules). Stuart provides categories; Osborne provides procedure. Together they produce a reader who is both categorically oriented and procedurally equipped — who knows what kind of text they are reading before they begin, and who has tools to do the work once they have identified it.",
+        "Formation Permanence: once a student has seen the structural, literary, and theological character of Wisdom literature through this week's lens, they cannot read a proverb as an automatic divine promise without the awareness that something is being distorted. They cannot read Job's comforters as inspired guidance without the prologue in mind. They cannot allegorize Song of Songs without noticing what they are losing. The perceptual shift is irreversible. This is the formation the week's work produces."
+      ],
+      "check": [
+        "Name one insight from Stuart and one from Osborne that the other author's framework does not provide. Why do you need both?",
+        "What does Formation Permanence mean — and what has specifically become irreversible for you after this week?"
+      ],
+      "guide": "The consumer-reader asks: what does this text give me? The sage asks: what is this text doing, and who is it forming me to become? The shift from consumer to sage is what this week's hermeneutical work is for. Once the shift occurs, it cannot be undone — which is itself a form of wisdom."
+    },
+    "ko": {
+      "title": "M7 — 통합과 형성의 영속성",
+      "ask": "이번 주 해석학 작업은 어떤 독자를 형성하는가?",
+      "student": "Fee & Stuart와 Osborne은 다른 각도에서 같은 문제를 다루고 있다. 둘을 함께 읽으면 어느 저자도 단독으로 제공하지 않는 것을 학생에게 준다: 범주적 명확성과 절차적 깊이의 결합. 그리고 이번 주 말에, 되돌릴 수 없는 형성의 문턱이 넘어졌다.",
+      "body": [
+        "두 저자는 네 가지 필수 사항에 동의한다: 지혜는 철저히 신학적이다 — 세속적 실용주의가 아닌 주님을 경외함에 뿌리 내린다. 잠언은 지침이지 자동 보증이 아니다. 욥의 위로자들은 신성한 진리로 인용되면 안 된다. 아가는 다른 것에 대한 알레고리가 아닌 실제 인간 사랑을 기념한다. 이 네 가지 점에서, 저자들은 강력한 합의를 형성한다.",
+        "그들의 생산적인 차이는 강조점에 있다: Stuart는 행위를(경건한 선택들), Osborne은 위치를(하나님의 세계, 하나님의 규칙) 전면에 내세운다. Stuart는 범주를 제공하고; Osborne은 절차를 제공한다. 함께 그들은 범주적으로 지향되고 절차적으로 갖춰진 독자를 양성한다 — 시작하기 전에 어떤 종류의 본문을 읽고 있는지 알고, 식별한 후에는 작업을 수행할 도구를 가진.",
+        "형성의 영속성: 일단 학생이 이번 주 렌즈를 통해 지혜 문학의 구조적, 문학적, 신학적 특성을 보면, 무언가가 왜곡되고 있다는 인식 없이 잠언을 자동적인 신적 약속으로 읽을 수 없다. 마음에 프롤로그 없이 욥의 위로자들을 영감 받은 지침으로 읽을 수 없다. 잃어버리고 있는 것을 알아차리지 않고 아가를 알레고리화할 수 없다. 지각의 전환은 되돌릴 수 없다. 이것이 이번 주 작업이 만들어내는 형성이다."
+      ],
+      "check": [
+        "다른 저자의 틀이 제공하지 않는 Stuart의 통찰 하나와 Osborne의 통찰 하나를 말하라. 왜 둘 다 필요한가?",
+        "형성의 영속성은 무엇을 의미하는가 — 그리고 이번 주 이후 당신에게 특별히 무엇이 되돌릴 수 없게 되었는가?"
+      ],
+      "guide": "소비자 독자는 묻는다: 이 본문이 나에게 무엇을 주는가? 지혜자는 묻는다: 이 본문은 무엇을 하고 있으며, 나를 어떤 존재가 되도록 형성하고 있는가? 소비자에서 지혜자로의 전환이 이번 주 해석학 작업이 위한 것이다. 일단 전환이 일어나면, 되돌릴 수 없다 — 그것 자체가 지혜의 한 형태이다."
+    }
+  }
+],
+"coreTexts": [
+  {
+    "id": "prov1",
+    "n": 1,
+    "dayEn": "Tuesday",
+    "dayKo": "화요일",
+    "refEn": "Proverbs 1:1–7",
+    "refKo": "잠언 1:1–7",
+    "typeEn": "Proverbial · Foundation",
+    "typeKo": "잠언적 · 기초",
+    "exeEn": "How does the list of purposes in verses 2–6 establish Proverbs as a formation document — and how does verse 7 ('the fear of the LORD is the beginning of wisdom') function as the hermeneutical key that governs every subsequent proverb in the book?",
+    "exeKo": "2–6절의 목적 목록은 잠언을 형성 문서로 어떻게 확립하는가 — 그리고 7절('주님을 경외하는 것이 지식의 근본이라')은 책의 모든 후속 잠언을 지배하는 해석학적 열쇠로 어떻게 기능하는가?",
+    "herEn": "A modern reader approaches Proverbs looking for guaranteed outcomes. What does Proverbs 1:1–7 require of that reader's posture before they read a single proverb — and what does it mean to bring the fear of the LORD as a governing orientation rather than a technique?",
+    "herKo": "현대 독자가 보장된 결과를 찾으며 잠언에 접근한다. 잠언 1:1–7은 단 하나의 잠언을 읽기 전에 그 독자의 자세에 무엇을 요구하는가 — 그리고 주님을 경외함을 기술이 아닌 지배적 방향으로 가져오는 것은 무엇을 의미하는가?",
+    "scaffoldEn": "TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace how this text moves before writing what it means today.",
+    "scaffoldKo": "본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 오늘의 의미를 쓰기 전에 이 본문이 어떻게 움직이는지 추적하세요."
+  },
+  {
+    "id": "job1",
+    "n": 2,
+    "dayEn": "Tuesday",
+    "dayKo": "화요일",
+    "refEn": "Job 1:1–12",
+    "refKo": "욥기 1:1–12",
+    "typeEn": "Speculative · Prologue Frame",
+    "typeKo": "사변적 · 프롤로그 틀",
+    "exeEn": "The prologue grants readers knowledge that Job himself never receives. How does this narrative asymmetry function as a hermeneutical instruction for reading the dialogues — and what does the Adversary's accusation in verse 9 ('Does Job fear God for nothing?') reveal about what is actually being tested in this book?",
+    "exeKo": "프롤로그는 독자들에게 욥 자신이 결코 받지 못하는 지식을 부여한다. 이 서사적 비대칭은 대화를 읽기 위한 해석학적 지시로 어떻게 기능하는가 — 그리고 9절의 대적자의 고발('욥이 어찌 까닭 없이 하나님을 경외하리이까')은 이 책에서 실제로 무엇이 시험받고 있는지에 대해 무엇을 드러내는가?",
+    "herEn": "Modern pastoral care often defaults to the comforters' theology: suffering must have a cause I can identify and address. What does Job 1:1–12 require of a community that wants to accompany unexplained suffering — and what is the difference between explanation and presence?",
+    "herKo": "현대 목회 돌봄은 종종 위로자들의 신학으로 기본 설정된다: 고난에는 내가 식별하고 다룰 수 있는 원인이 있어야 한다. 욥기 1:1–12은 설명할 수 없는 고난에 동행하고자 하는 공동체에 무엇을 요구하는가 — 그리고 설명과 임재의 차이는 무엇인가?",
+    "scaffoldEn": "TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace how this text moves before writing what it means today.",
+    "scaffoldKo": "본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 오늘의 의미를 쓰기 전에 이 본문이 어떻게 움직이는지 추적하세요."
+  },
+  {
+    "id": "ecc1",
+    "n": 3,
+    "dayEn": "Tuesday",
+    "dayKo": "화요일",
+    "refEn": "Ecclesiastes 1:1–11",
+    "refKo": "전도서 1:1–11",
+    "typeEn": "Speculative · Hebel · Frame",
+    "typeKo": "사변적 · 헤벨 · 틀",
+    "exeEn": "How do the cycling patterns of nature in verses 4–11 answer Qoheleth's rhetorical question in verse 3 ('What does man gain from all his labor?') — and why does this indirect, structural answer reveal something important about the book's rhetorical strategy?",
+    "exeKo": "4–11절의 자연의 순환 패턴은 3절에서 전도자의 수사적 질문('사람이 해 아래에서 수고하는 모든 수고가 자기에게 무엇이 유익한가')에 어떻게 답하는가 — 그리고 왜 이 간접적이고 구조적인 답이 책의 수사 전략에 대해 중요한 것을 드러내는가?",
+    "herEn": "Osborne insists the epilogue (12:9–14) is the theological key to every cynical statement in Ecclesiastes. What does this mean for a preacher or teacher who wants to use 1:1–11 with a student or congregant experiencing deep despair — and how does reading with the frame protect against both false comfort and false despair?",
+    "herKo": "Osborne은 에필로그(12:9–14)가 전도서의 모든 냉소적 진술의 신학적 열쇠라고 주장한다. 이것은 깊은 절망을 경험하는 학생이나 회중과 함께 1:1–11을 사용하고자 하는 설교자나 교사에게 무엇을 의미하는가 — 그리고 틀을 가지고 읽는 것은 거짓 위로와 거짓 절망 모두를 어떻게 보호하는가?",
+    "scaffoldEn": "TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace how this text moves before writing what it means today.",
+    "scaffoldKo": "본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 오늘의 의미를 쓰기 전에 이 본문이 어떻게 움직이는지 추적하세요."
+  },
+  {
+    "id": "prov16",
+    "n": 4,
+    "dayEn": "Friday",
+    "dayKo": "금요일",
+    "refEn": "Proverbs 16:1–9",
+    "refKo": "잠언 16:1–9",
+    "typeEn": "Proverbial Cluster · Agency and Providence",
+    "typeKo": "잠언 무리 · 행위와 섭리",
+    "exeEn": "Verses 1 and 9 bracket this unit with the same contrast: human planning (לֵב, heart) versus divine determination. How does this literary structure function as a built-in hermeneutical guard against reading verse 3 in isolation — and what does the cluster as a whole say about the relationship between human agency and divine sovereignty?",
+    "exeKo": "1절과 9절은 같은 대조로 이 단위를 묶는다: 인간의 계획(לֵב, 마음) 대 신적 결정. 이 문학적 구조는 어떻게 3절을 고립적으로 읽는 것에 대한 내장된 해석학적 방어로 기능하는가 — 그리고 무리 전체는 인간의 행위와 신적 주권 사이의 관계에 대해 무엇을 말하는가?",
+    "herEn": "Many modern readers use Proverbs 16:3 as a transactional formula: if I commit my plan to God, He will make it succeed. What does reading this verse within its cluster (especially with vv.1, 9) require — and what formation shift does it produce in how a reader relates to God in planning?",
+    "herKo": "많은 현대 독자들은 잠언 16:3을 거래 공식으로 사용한다: 내가 계획을 하나님께 맡기면, 그분이 그것을 성공시킬 것이다. 이 구절을 무리 안에서(특히 1절, 9절과 함께) 읽는 것은 무엇을 요구하는가 — 그리고 그것은 독자가 계획 안에서 하나님과 관계하는 방식에 어떤 형성 전환을 만들어내는가?",
+    "scaffoldEn": "TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace how this text moves before writing what it means today.",
+    "scaffoldKo": "본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 오늘의 의미를 쓰기 전에 이 본문이 어떻게 움직이는지 추적하세요."
+  },
+  {
+    "id": "job38",
+    "n": 5,
+    "dayEn": "Friday",
+    "dayKo": "금요일",
+    "refEn": "Job 38:1–7",
+    "refKo": "욥기 38:1–7",
+    "typeEn": "Speculative · Divine Response",
+    "typeKo": "사변적 · 신적 응답",
+    "exeEn": "God's response from the whirlwind does not answer Job's question about suffering — it poses a cascade of unanswerable questions about creation. How does this rhetorical strategy (answering theodicy with cosmological questions) function as a wisdom argument — and what does it disclose about the limits of human wisdom in confronting suffering?",
+    "exeKo": "폭풍 속에서의 하나님의 응답은 고난에 관한 욥의 질문에 답하지 않는다 — 그것은 창조에 관한 답할 수 없는 질문들의 폭포를 제기한다. 이 수사 전략(신정론에 우주론적 질문들로 답하기)은 지혜 논증으로 어떻게 기능하는가 — 그리고 그것은 고난을 직면하는 인간 지혜의 한계에 대해 무엇을 드러내는가?",
+    "herEn": "Stuart's essential claim about Job is: life is not always fair, but God's choices are superior to ours. How does Job 38:1–7 embody this claim — and what does it require of a pastor, counselor, or friend who wants to accompany someone in unexplained suffering without reaching for the comforters' explanatory system?",
+    "herKo": "욥기에 대한 Stuart의 핵심 주장은: 인생이 항상 공평하지는 않지만, 하나님의 선택이 우리 것보다 우월하다는 것이다. 욥기 38:1–7은 이 주장을 어떻게 구현하는가 — 그리고 그것은 위로자들의 설명 체계에 손 뻗지 않고 설명할 수 없는 고난 안에 있는 누군가에게 동행하고자 하는 목사, 상담자, 또는 친구에게 무엇을 요구하는가?",
+    "scaffoldEn": "TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace how this text moves before writing what it means today.",
+    "scaffoldKo": "본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 오늘의 의미를 쓰기 전에 이 본문이 어떻게 움직이는지 추적하세요."
+  },
+  {
+    "id": "sos2",
+    "n": 6,
+    "dayEn": "Friday",
+    "dayKo": "금요일",
+    "refEn": "Song of Songs 2:1–7",
+    "refKo": "아가 2:1–7",
+    "typeEn": "Lyric Wisdom · Covenant Love",
+    "typeKo": "서정적 지혜 · 언약 사랑",
+    "exeEn": "The restraint refrain in verse 7 ('Do not arouse or awaken love until it so desires') appears at the peak of the woman's desire and praise. How does the placement of this refrain within the lyric function as a wisdom instruction — and what does the tension between delight (vv.1–6) and restraint (v.7) reveal about Song of Songs' understanding of love as a covenant gift?",
+    "exeKo": "7절의 절제 후렴('사랑하는 자들아 내가 노루와 들사슴을 두고 너희에게 부탁한다 사랑이 원하기 전에는 깨우지 말며 일으키지 말지니라')은 여인의 욕망과 찬양의 절정에서 등장한다. 서정시 안에서의 이 후렴의 배치는 지혜 교훈으로 어떻게 기능하는가 — 그리고 기쁨(1–6절)과 절제(7절) 사이의 긴장은 아가의 사랑을 언약 선물로 이해하는 것에 대해 무엇을 드러내는가?",
+    "herEn": "Stuart argues that Song of Songs celebrates 'the wise choice of marital and sexual fidelity' — a WHAT that requires a specific WHO. What formation does this lyric text produce in communities saturated by a culture of sexual commodification — and what would it mean to receive erotic love as covenant wisdom rather than as personal preference or spiritual embarrassment?",
+    "herKo": "Stuart는 아가가 '결혼과 성적 신실함의 지혜로운 선택'을 기념한다고 주장한다 — 특정 WHO를 요구하는 WHAT. 이 서정 본문은 성의 상품화 문화에 포화된 공동체에 어떤 형성을 만들어내는가 — 그리고 에로틱한 사랑을 개인적 선호나 영적 당혹감이 아닌 언약 지혜로 받는 것은 무엇을 의미하는가?",
+    "scaffoldEn": "TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation. Trace how this text moves before writing what it means today.",
+    "scaffoldKo": "본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation. 오늘의 의미를 쓰기 전에 이 본문이 어떻게 움직이는지 추적하세요."
+  }
+],
+"mcq": [
+  {
+    "qEn": "According to Stuart, what is the most accurate definition of biblical wisdom?",
+    "qKo": "Stuart에 따르면, 성경적 지혜의 가장 정확한 정의는 무엇인가?",
+    "optsEn": ["The accumulation of knowledge and intellectual skill", "The ability to make godly choices in life, grounded in the fear of the LORD", "Strict obedience to the Mosaic Law in every situation", "The capacity to predict the future through careful observation"],
+    "optsKo": ["지식과 지적 능력의 축적", "주님을 경외함에 뿌리 내린 인생에서 경건한 선택을 하는 능력", "모든 상황에서 모세 율법에 대한 엄격한 순종", "신중한 관찰을 통해 미래를 예측하는 능력"],
+    "a": 1
+  },
+  {
+    "qEn": "A student claims that Proverbs 16:3 guarantees that any plan committed to God in prayer will succeed. Which hermeneutical principle does Osborne or Stuart offer to correct this reading?",
+    "qKo": "학생이 잠언 16:3이 기도로 하나님께 헌신한 어떤 계획이든 성공할 것을 보장한다고 주장한다. Osborne이나 Stuart가 이 읽기를 수정하기 위해 제공하는 해석학적 원칙은 무엇인가?",
+    "optsEn": ["Proverbs should be read in isolation for clarity", "Proverbs are poetic guidelines, not legal guarantees; the surrounding cluster (especially v.9) provides the necessary corrective", "This verse is a direct, unconditional promise applicable to any plan", "Context matters only for speculative wisdom, not for proverbial wisdom"],
+    "optsKo": ["잠언은 명확성을 위해 고립적으로 읽어야 한다", "잠언은 법적 보증이 아닌 시적 지침이다; 주변 무리(특히 9절)가 필요한 수정을 제공한다", "이 구절은 어떤 계획에도 적용 가능한 직접적이고 무조건적인 약속이다", "문맥은 잠언적 지혜가 아닌 사변적 지혜에만 중요하다"],
+    "a": 1
+  },
+  {
+    "qEn": "Why must the speeches of Job's comforters (Eliphaz, Bildad, Zophar) not be quoted as inspired divine truth?",
+    "qKo": "왜 욥의 위로자들(엘리바스, 빌닷, 소발)의 연설은 영감 받은 신성한 진리로 인용되면 안 되는가?",
+    "optsEn": ["Because they are foreigners and therefore unreliable", "Because the prologue establishes that Job's suffering was not caused by sin, making their theology structurally the foil the book is designed to condemn", "Because they speak too briefly to carry theological weight", "Because Job 38–41 replaces all previous speeches with silence"],
+    "optsKo": ["그들이 외국인이기 때문에 신뢰할 수 없어서", "프롤로그가 욥의 고난이 죄로 인한 것이 아님을 확립하여, 그들의 신학을 책이 정죄하도록 설계된 구조적 배경으로 만들기 때문에", "그들이 신학적 무게를 지닐 만큼 충분히 말하지 않기 때문에", "욥기 38–41이 모든 이전 연설을 침묵으로 대체하기 때문에"],
+    "a": 1
+  },
+  {
+    "qEn": "How should the cynical statements of Ecclesiastes (such as 'everything is meaningless') be interpreted?",
+    "qKo": "전도서의 냉소적 진술들('모든 것이 헛되다' 같은)은 어떻게 해석되어야 하는가?",
+    "optsEn": ["As the book's final theological position that overrides other Scripture", "As evidence that Ecclesiastes was written by a later apostate editor", "As the argumentative body of a discourse whose verdict is delivered by the epilogue: 'Fear God and keep his commandments'", "As hyperbolic poetry that can be ignored in pastoral contexts"],
+    "optsKo": ["다른 성경을 무효화하는 책의 최종 신학적 입장으로", "전도서가 후기 배교적 편집자에 의해 쓰여졌다는 증거로", "'하나님을 경외하고 그의 명령을 지키라'는 에필로그의 판결이 전달하는 담론의 논증적 본문으로", "목회적 맥락에서 무시할 수 있는 과장된 시로"],
+    "a": 2
+  },
+  {
+    "qEn": "What is the proper hermeneutical approach to Song of Songs, according to Fee & Stuart?",
+    "qKo": "Fee & Stuart에 따르면, 아가에 대한 올바른 해석학적 접근 방식은 무엇인가?",
+    "optsEn": ["It must be read exclusively as an allegory of Christ's love for the Church", "It should be read as lyric wisdom: a literal celebration of human romance, marital attraction, and sexual fidelity as God's good gift", "It is a historical record of Solomon's diplomatic treaties", "It belongs to speculative wisdom and should be read as a dialogue about the futility of love"],
+    "optsKo": ["그것은 교회에 대한 그리스도의 사랑의 알레고리로만 읽어야 한다", "그것은 서정적 지혜로 읽어야 한다: 하나님의 좋은 선물로서의 인간 로맨스, 결혼 매력, 성적 신실함의 문자적 기념", "그것은 솔로몬의 외교적 조약의 역사적 기록이다", "그것은 사변적 지혜에 속하며 사랑의 헛됨에 관한 대화로 읽어야 한다"],
+    "a": 1
+  },
+  {
+    "qEn": "What is the combined contribution of Fee & Stuart and Osborne when read together for Wisdom literature?",
+    "qKo": "지혜 문학을 위해 함께 읽을 때 Fee & Stuart와 Osborne의 결합된 기여는 무엇인가?",
+    "optsEn": ["Stuart provides emotional commentary; Osborne provides academic rigor", "Stuart provides genre categories (Proverbial/Speculative/Lyric) that tell you what kind of text you have; Osborne provides procedural tools (form, context, hyperbole, cross-cultural application) that tell you how to work through it", "Both authors reach identical conclusions using identical methods", "Stuart covers Old Testament wisdom; Osborne covers New Testament wisdom"],
+    "optsKo": ["Stuart는 감정적 해설을 제공하고; Osborne은 학문적 엄밀성을 제공한다", "Stuart는 당신이 어떤 종류의 본문을 가지고 있는지 알려주는 장르 범주(잠언적/사변적/서정적)를 제공하고; Osborne은 그것을 어떻게 다룰지 알려주는 절차 도구(형식, 문맥, 과장법, 문화 간 적용)를 제공한다", "두 저자 모두 동일한 방법을 사용하여 동일한 결론에 도달한다", "Stuart는 구약 지혜를 다루고; Osborne은 신약 지혜를 다룬다"],
+    "a": 1
+  },
+  {
+    "qEn": "What does Osborne mean when he says that Israelite wisdom was 'thoroughly Yahwistic'?",
+    "qKo": "Osborne이 이스라엘의 지혜가 '철저하게 야훼적'이었다고 말할 때 무엇을 의미하는가?",
+    "optsEn": ["Wisdom literature was written exclusively in Hebrew", "Israelite wisdom was never a secular tradition but was grounded in relationship with Yahweh and the fear of the LORD from the beginning", "Wisdom was only practiced by Levitical priests", "Wisdom texts were all directly dictated by God without human involvement"],
+    "optsKo": ["지혜 문학은 오직 히브리어로만 쓰여졌다", "이스라엘의 지혜는 결코 세속적 전통이 아니었으며 처음부터 야훼와의 관계와 주님을 경외함에 뿌리 내렸다", "지혜는 레위 제사장들만이 실천했다", "지혜 본문들은 인간의 참여 없이 모두 하나님이 직접 구술한 것이다"],
+    "a": 1
+  },
+  {
+    "qEn": "What does Formation Permanence mean in the context of studying Wisdom literature this week?",
+    "qKo": "이번 주 지혜 문학 학습 맥락에서 형성의 영속성은 무엇을 의미하는가?",
+    "optsEn": ["Students will memorize all of Proverbs by the end of the course", "Once students see the literary, structural, and theological character of Wisdom literature, they can no longer read a proverb as an automatic divine promise without noticing the distortion — the perceptual shift is irreversible", "Students are permanently prohibited from reading Ecclesiastes devotionally", "Formation Permanence means the same reading method must be applied to every biblical genre"],
+    "optsKo": ["학생들이 과정이 끝날 때까지 모든 잠언을 암기할 것이다", "일단 학생들이 지혜 문학의 문학적, 구조적, 신학적 특성을 보면, 왜곡이 일어나고 있다는 것을 알아차리지 않고 잠언을 자동적인 신적 약속으로 읽을 수 없다 — 지각의 전환은 되돌릴 수 없다", "학생들은 전도서를 경건적으로 읽는 것이 영구적으로 금지된다", "형성의 영속성은 모든 성경 장르에 동일한 읽기 방법이 적용되어야 함을 의미한다"],
+    "a": 1
+  }
+]
+};
+const LS='BH13_Wisdom_Active_v1';
+let state={lang:localStorage.getItem(LS+':lang')||'en',active:localStorage.getItem(LS+':active')||'welcome',text:localStorage.getItem(LS+':text')||DATA.coreTexts[0].id,visited:new Set(JSON.parse(localStorage.getItem(LS+':visited')||'["welcome"]'))};
+const navItems=[['welcome','Welcome + AI Rule','환영 + AI 규칙','Stage 1','1단계'],['toolkit','Wisdom Method Toolkit','지혜문학 방법 툴킷','Stage 1','1단계'],['station','Core Text Station','핵심 본문 스테이션','Stage 1','1단계'],['first','Individual Starting Point','개인 첫 답변','Stage 1','1단계'],['coach','AI Interpretive Coach','AI 해석 코치','Stage 1','1단계'],['revision','Individual Revision','개인 수정','Stage 1','1단계'],['group','Group Dialogue + Setup','그룹 대화 + 설정','Stage 2','2단계'],['tension','Compare + Tension Map','비교 + 긴장 지도','Stage 2','2단계'],['groupai','Group AI Dialogue','그룹 AI 대화','Stage 2','2단계'],['final','Final Synthesis + Card','최종 종합 + 카드','Stage 2','2단계'],['export','Submit + Download','제출 + 다운로드','Stage 2','2단계']];
+const fields=['studentName','studentId','studentEmail','classRoute','groupName','members','reader','scribe','operator','presenter','firstExe','firstHer','firstMove','aiCoach','aiMovement','revisionNotes','groupSimilar','groupDifferent','groupTension','groupAI','finalAnswer','embodiedPractice','galleryCard','peerQuestion'];
+function tr(en,ko){return state.lang==='ko'?ko:en}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1500)}
+function text(){return DATA.coreTexts.find(t=>t.id===state.text)||DATA.coreTexts[0]}
+function gkey(f){return LS+':global:'+f}
+function tkey(f){return LS+':'+state.text+':'+f}
+function isGlobal(f){return ['studentName','studentId','studentEmail','classRoute','groupName','members','reader','scribe','operator','presenter'].includes(f)}
+function get(f){return localStorage.getItem(isGlobal(f)?gkey(f):tkey(f))||''}
+function setVal(f,v){localStorage.setItem(isGlobal(f)?gkey(f):tkey(f),v);updateProgress()}
+function setLang(l){state.lang=l;localStorage.setItem(LS+':lang',l);render()}
+function setText(id){state.text=id;localStorage.setItem(LS+':text',id);render()}
+function go(id){state.active=id;state.visited.add(id);localStorage.setItem(LS+':active',id);localStorage.setItem(LS+':visited',JSON.stringify([...state.visited]));render();document.getElementById('main').scrollTo({top:0,behavior:'smooth'})}
+function renderChrome(){const m=DATA.meta[state.lang];document.documentElement.lang=state.lang;document.title='BH Week 14 Wisdom Active Learning';document.getElementById('brandCourse').textContent=m.course;document.getElementById('brandTitle').textContent=m.title;document.getElementById('brandSub').textContent=m.subtitle;document.getElementById('progressLabel').textContent=tr('Progress','진행률');document.getElementById('enBtn').classList.toggle('active',state.lang==='en');document.getElementById('koBtn').classList.toggle('active',state.lang==='ko');let html='';navItems.forEach((n,i)=>{if(i===0)html+=`<div class="course">${tr('Stage 1 — Individual Work','1단계 — 개인 작업')}</div>`;if(i===6)html+=`<div class="course" style="margin-top:18px">${tr('Stage 2 — Group Work','2단계 — 그룹 작업')}</div>`;html+=`<button class="${state.active===n[0]?'active':''}" onclick="go('${n[0]}')">${i+1}. ${tr(n[1],n[2])}<small>${tr(n[3],n[4])}</small></button>`});document.getElementById('nav').innerHTML=html}
+function updateProgress(){let completed=fields.filter(f=>get(f).trim().length>3).length;let pct=Math.min(100,Math.round(((state.visited.size/navItems.length)*0.35+(completed/fields.length)*0.65)*100));document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%'}
+function input(labelEn,labelKo,id,phEn='',phKo='',mini=false){return `<label>${tr(labelEn,labelKo)}</label><textarea class="${mini?'mini':''}" placeholder="${esc(tr(phEn,phKo))}" oninput="setVal('${id}',this.value)">${esc(get(id))}</textarea>`}
+function line(labelEn,labelKo,id,phEn='',phKo=''){return `<label>${tr(labelEn,labelKo)}</label><input value="${esc(get(id))}" placeholder="${esc(tr(phEn,phKo))}" oninput="setVal('${id}',this.value)">`}
+function stationSelect(){return `<label>${tr('Select Wisdom text','지혜 본문 선택')}</label><select onchange="setText(this.value)">${DATA.coreTexts.map(t=>`<option value="${t.id}" ${t.id===state.text?'selected':''}>${t.n}. ${tr(t.refEn,t.refKo)} — ${tr(t.typeEn,t.typeKo)}</option>`).join('')}</select>`}
+function scaffoldHtml(t){return `<div class="questionCard blue"><div class="questionLabel">${tr('Integration Movement Scaffold / How Meaning Moves','통합 움직임 스캐폴드 / 의미가 움직이는 방식')}</div><p>${esc(tr(t.scaffoldEn,t.scaffoldKo))}</p><div class="displayLine">TEXT<br>↓<br>${tr('tension / problem','긴장 / 문제')}<br>↓<br>${tr('movement / change','움직임 / 변화')}<br>↓<br>${tr('identity / community reshaping','정체성 / 공동체 재형성')}<br>↓<br>${tr('embodied participation','몸으로 구현되는 참여')}</div></div>`}
+function renderWelcome(){return `<div class="hero"><span class="pill">${tr('Active Learning','능동 학습')}</span><h1>${tr('Enter the Wisdom as a Text-World','지혜문학의 본문 세계 안으로 들어가기')}</h1><p class="subtitle">${tr('This app does not ask students to extract doctrines from the Wisdom. It asks students to inhabit poetic address, trace movement, and practice honest covenantal speech before God.','이 앱은 학생들에게 지혜문학에서 교리를 추출하라고 요구하지 않습니다. 시적 호소 안에 머물고, 움직임을 추적하며, 하나님 앞에서 정직한 언약적 말하기를 실천하게 합니다.')}</p></div><div class="grid two"><div class="card"><h3>${tr('AI Rule','AI 규칙')}</h3><p>${tr('AI is an exegetical guide, movement coach, and interpretive dialogue partner. It must ask questions, not generate final answers.','AI는 주해 안내자, 움직임 코치, 해석 대화 파트너입니다. 최종 답을 생성하지 않고 질문해야 합니다.')}</p></div><div class="card"><h3>${tr('Student Rule','학생 규칙')}</h3><p>${tr('Write your first answer before using AI. Then paste AI coaching questions and record how your reading changed.','AI를 사용하기 전에 먼저 자신의 첫 답변을 작성하세요. 그 다음 AI 코칭 질문을 붙여넣고 자신의 읽기가 어떻게 바뀌었는지 기록하세요.')}</p></div></div><div class="card warning"><h3>${tr('Avoid','피하기')}</h3><ul><li>${tr('Do not ask: What formula does this guarantee?','묻지 마세요: 이것은 어떤 공식을 보장하는가?')}</li><li>${tr('Do not flatten proverbs into automatic promises.','잠언을 자동 약속으로 평면화하지 마세요.')}</li><li>${tr('Do not quote Job’s comforters as God’s final wisdom.','욥의 친구들의 말을 하나님의 최종 지혜처럼 인용하지 마세요.')}</li></ul></div>`}
+function renderToolkit(){let rows=DATA.glossary.slice(0,8).map(g=>`<tr><td><strong>${esc(g.term)}</strong></td><td>${esc(state.lang==='ko'?g.ko:g.en)}</td></tr>`).join('');return `<div class="hero"><h1>${tr('Wisdom Method Toolkit','지혜문학 방법 툴킷')}</h1><p class="subtitle">${tr('Stay inside Wisdom category, context, form, hyperbole, fear of the LORD, and formation movement.','지혜문학의 범주, 문맥, 형식, 과장법, 여호와 경외, 형성적 움직임 안에 머무르세요.')}</p></div><div class="grid three"><div class="card"><h3>WHERE</h3><p>${esc(DATA.meta[state.lang].where)}</p></div><div class="card"><h3>WHO</h3><p>${esc(DATA.meta[state.lang].who)}</p></div><div class="card"><h3>WHAT</h3><p>${esc(DATA.meta[state.lang].what)}</p></div></div><div class="card"><h3>${tr('Method Steps','방법 단계')}</h3><ol><li>${tr('Name the Wisdom category: Proverbial, Speculative, or Lyric.','지혜문학 범주를 명명하세요: 잠언적, 사변적, 서정적 지혜.')}</li><li>${tr('Read the saying, poem, or discourse in its literary context before isolating a line.','한 줄을 고립시키기 전에 그 말, 시, 담론을 문학적 문맥 안에서 읽으세요.')}</li><li>${tr('Detect form, metaphor, hyperbole, and ancient cultural imagery.','형식, 은유, 과장법, 고대 문화 이미지를 감지하세요.')}</li><li>${tr('Ask what the fear of the LORD does to choices, limits, suffering, work, speech, love, or death.','여호와 경외가 선택, 한계, 고난, 일, 말, 사랑, 죽음에 무엇을 하는지 물으세요.')}</li><li>${tr('Move to contemporary practice only after genre and text-world movement are clear.','장르와 본문 세계의 움직임이 분명해진 뒤에만 현대 실천으로 이동하세요.')}</li></ol></div><div class="card"><h3>${tr('Individual Setup','개인 설정')}</h3><div class="grid two"><div>${line('Student Name','학생 이름','studentName')}${line('Student ID','학번','studentId')}${line('Email optional','이메일 선택','studentEmail')}</div><div><label>${tr('Class Route','분반')}</label><select onchange="setVal('classRoute',this.value)">${['BH','UB7','UB8','UB9'].map(x=>`<option value="${x}" ${(get('classRoute')||'BH')===x?'selected':''}>${x}</option>`).join('')}</select>${input('One adaptive insight','적응형 학습 통찰 하나','adaptiveInsight','One insight from adaptive learning...','적응형 학습에서 얻은 통찰...',true)}</div></div></div><div class="card"><h3>${tr('Key Terms','핵심 용어')}</h3><table class="table"><tr><th>${tr('Term','용어')}</th><th>${tr('Meaning','의미')}</th></tr>${rows}</table></div>`}
+function renderStation(){let html=`<div class="hero"><h1>${tr('Core Text Station','핵심 본문 스테이션')}</h1><p class="subtitle">${tr('Choose one Wisdom text for individual and group work.','개인 및 그룹 작업을 위해 지혜 본문 하나를 선택하세요.')}</p></div><div class="card">${stationSelect()}</div>`;['Tuesday','Friday'].forEach(day=>{html+=`<div class="card"><h2>${tr(day,day==='Tuesday'?'화요일':'금요일')}</h2><div class="grid three">`+DATA.coreTexts.filter(t=>t.dayEn===day).map(t=>`<div class="textCard ${state.text===t.id?'active':''}" onclick="setText('${t.id}')"><span class="pill">${tr(t.dayEn,t.dayKo)}</span><h3>${t.n}. ${esc(tr(t.refEn,t.refKo))}</h3><p>${esc(tr(t.typeEn,t.typeKo))}</p></div>`).join('')+`</div></div>`});return html}
+function renderFirst(){const t=text();return `<div class="hero"><h1>${tr('Individual Starting Point','개인 첫 답변')}</h1><p class="subtitle">${tr('Write before AI. Stay inside the Wisdom text before moving toward today.','AI 전에 먼저 쓰세요. 오늘로 이동하기 전에 지혜 본문 안에 머무르세요.')}</p></div><div class="card">${stationSelect()}<h2>${esc(tr(t.refEn,t.refKo))}</h2><span class="pill">${esc(tr(t.typeEn,t.typeKo))}</span></div><div class="card"><div class="questionLabel">${tr('Exegetical Question','주해 질문')}</div><p>${esc(tr(t.exeEn,t.exeKo))}</p>${input('My first exegetical answer','나의 첫 주해 답변','firstExe','Name Wisdom category, context, literary form, tension, and text-world location.','지혜문학 범주, 문맥, 문학 형식, 긴장, 본문 세계의 위치를 명명하세요.')}</div><div class="card"><div class="questionLabel">${tr('Hermeneutical Question','해석학 질문')}</div><p>${esc(tr(t.herEn,t.herKo))}</p>${input('My first hermeneutical answer','나의 첫 해석학 답변','firstHer','Move carefully from original Wisdom movement to communal practice today.','원래 지혜문학의 움직임에서 오늘의 공동체 실천으로 조심스럽게 이동하세요.')}</div><div class="card">${scaffoldHtml(t)}${input('My How Meaning Moves notes','나의 의미 움직임 메모','firstMove','TEXT → genre/category → tension/problem → movement/change → identity/community reshaping → embodied participation','본문 → 장르/범주 → 긴장/문제 → 움직임/변화 → 정체성/공동체 재형성 → embodied participation')}</div>`}
+function firstAnswerLines(){return [tr('EXEGESIS / TEXT-WORLD OBSERVATION:','주해 / 본문 세계 관찰:'),get('firstExe')||tr('[not written yet]','[아직 작성하지 않음]'),'',tr('HERMENEUTICS / TODAY’S COMMUNAL MEANING:','해석학 / 오늘 공동체 의미:'),get('firstHer')||tr('[not written yet]','[아직 작성하지 않음]'),'',tr('HOW MEANING MOVES:','의미가 움직이는 방식:'),get('firstMove')||tr('[not written yet]','[아직 작성하지 않음]')];}
+function promptLines(kind){const t=text();if(state.lang==='ko'){let base=['당신은 답을 대신 만들어 주는 기계가 아니라 지혜문학 해석 코치입니다.','',`본문: ${t.refKo} — ${t.typeKo}`,'','우리의 첫 답변:',...firstAnswerLines(),'','최종 답을 먼저 주지 마세요. 강점 2개를 말한 뒤, 3–5개의 질문을 던지고 수정 방향을 도와주세요.'];if(kind==='movement')return base.concat(['','반드시 다음 지혜문학 움직임 질문을 사용하세요:','- 이 본문은 잠언적, 사변적, 서정적 지혜 중 어디에 속합니까?','- 이 본문은 어떤 공식적 보장 읽기를 거부하게 합니까?','- 여호와 경외가 선택, 한계, 고난, 일, 말, 사랑, 죽음 중 무엇을 재정향합니까?','- 누가 지혜로운 자, 어리석은 자, 고난받는 자, 사랑하는 자로 형성됩니까?','- 어떤 embodied wisdom practice가 의미를 드러냅니까?']);return base.concat(['','다음 원칙으로 코칭하세요:','- 지혜문학을 성공 공식이나 자동 보장으로 읽지 마세요.','- 먼저 범주, 문맥, 형식, 과장법, 고대 문화 이미지를 보세요.','- 잠언의 지침, 욥기의 사변적 고난, 전도서의 한계, 아가의 몸을 입은 사랑을 구분하세요.','- 학자는 대화 파트너일 뿐 최종 권위가 아닙니다.','- 학생의 최종 답을 대신 쓰지 마세요.']);}
+let base=['You are our Wisdom interpretive coach, not our answer generator.','',`Text: ${t.refEn} — ${t.typeEn}`,'','Our first answer:',...firstAnswerLines(),'','Do not give the final answer first. Name two strengths, ask 3–5 questions, and help us revise.'];if(kind==='movement')return base.concat(['','Use these Wisdom movement questions:','- Is this Proverbial, Speculative, or Lyric Wisdom?','- What formulaic or guarantee-based reading does this text resist?','- How does the fear of the LORD reorient choice, limits, suffering, work, speech, love, or death?','- Who is being formed as wise, foolish, suffering, loving, or fearing the LORD?','- What embodied wisdom practice reveals meaning?']);return base.concat(['','Coach with these rules:','- Do not read Wisdom as a success formula or automatic guarantee.','- First attend to category, context, form, hyperbole, and ancient cultural imagery.','- Distinguish proverbial guidelines, Job’s speculative suffering, Ecclesiastes’ limits, and Song of Songs’ embodied love.','- Scholars are dialogue partners, not final authorities.','- Do not write our final answer for us.']);}
+function promptHtml(kind){let lines=promptLines(kind),out='',list=false;lines.forEach(line=>{if(line===''){if(list){out+='</ul>';list=false}return}if(line.startsWith('- ')){if(!list){out+='<ul>';list=true}out+=`<li>${esc(line.slice(2))}</li>`}else{if(list){out+='</ul>';list=false}out+=`<p>${esc(line)}</p>`}});if(list)out+='</ul>';return out}
+function copyPrompt(kind){navigator.clipboard.writeText(promptLines(kind).join('\n')).then(()=>toast(tr('Prompt copied','프롬프트 복사됨')))}
+function renderCoach(){return `<div class="hero"><h1>${tr('AI Interpretive Coach','AI 해석 코치')}</h1><p class="subtitle">${tr('AI asks genre-sensitive Wisdom questions. It does not generate formulas, guarantees, or final answers.','AI는 장르에 민감한 지혜문학 질문을 합니다. 공식, 보장, 최종 답을 생성하지 않습니다.')}</p></div><div class="card">${stationSelect()}</div><div class="grid two"><div class="card"><h3>${tr('Wisdom Coach Prompt','지혜문학 코치 프롬프트')}</h3><div class="promptBox">${promptHtml('basic')}</div><button class="primary" onclick="copyPrompt('basic')">${tr('Copy Prompt','프롬프트 복사')}</button>${input('Paste AI coaching questions here','AI 코칭 질문을 여기에 붙여넣기','aiCoach','Paste questions, not final answers.','최종 답이 아니라 질문을 붙여넣으세요.',true)}</div><div class="card"><h3>${tr('Movement Coach Prompt','움직임 코치 프롬프트')}</h3><div class="promptBox">${promptHtml('movement')}</div><button class="primary" onclick="copyPrompt('movement')">${tr('Copy Prompt','프롬프트 복사')}</button>${input('Paste AI movement questions here','AI 움직임 질문을 여기에 붙여넣기','aiMovement','Paste movement questions and revision suggestions.','움직임 질문과 수정 제안을 붙여넣으세요.',true)}</div></div>`}
+function renderRevision(){return `<div class="hero"><h1>${tr('Individual Revision','개인 수정')}</h1><p class="subtitle">${tr('Record what changed after AI coaching.','AI 코칭 후 무엇이 바뀌었는지 기록하세요.')}</p></div><div class="card">${stationSelect()}${input('What changed after AI coaching?','AI 코칭 후 무엇이 바뀌었는가?','revisionNotes','I first thought..., but the coach asked..., so I revised...','처음에는 ...라고 생각했지만, 코치가 ...라고 물어서 ...로 수정했다.')}</div>`}
+function renderGroup(){return `<div class="hero"><h1>${tr('Group Dialogue + Setup','그룹 대화 + 설정')}</h1><p class="subtitle">${tr('Stage 2 begins with roles and comparison.','2단계는 역할과 비교로 시작합니다.')}</p></div><div class="card success"><h3>${tr('Group Setup','그룹 설정')}</h3><div class="grid two"><div>${line('Group Name','그룹명','groupName')}${line('Members','구성원','members')}</div><div>${line('Reader','읽기 담당','reader')}${line('Scribe','기록 담당','scribe')}${line('AI Operator','AI 담당','operator')}${line('Presenter','발표 담당','presenter')}</div></div></div><div class="card">${stationSelect()}${input('What was similar among our answers?','우리 답변의 공통점은 무엇인가?','groupSimilar','We all noticed...','우리 모두 ...을/를 보았다.',true)}${input('What was different?','무엇이 달랐는가?','groupDifferent','One difference was...','한 가지 차이는 ...였다.',true)}</div>`}
+function renderTension(){return `<div class="hero"><h1>${tr('Compare + Tension Map','비교 + 긴장 지도')}</h1><p class="subtitle">${tr('Do not erase disagreement too quickly. Tension is interpretive data.','불일치를 너무 빨리 지우지 마세요. 긴장은 해석 자료입니다.')}</p></div><div class="card">${stationSelect()}${input('Our main interpretive tension','우리의 핵심 해석 긴장','groupTension','The main tension between our readings is...','우리 읽기 사이의 핵심 긴장은 ...이다.')}</div><div class="grid three"><div class="card"><h3>WHERE</h3><p>${tr('Did groups locate the Wisdom text in different spaces?','그룹들이 지혜문학을 서로 다른 공간에 위치시켰습니까?')}</p></div><div class="card"><h3>WHO</h3><p>${tr('Did groups name different speakers, silenced voices, or formed identities?','그룹들이 서로 다른 화자, 침묵된 목소리, 형성되는 정체성을 명명했습니까?')}</p></div><div class="card"><h3>WHAT</h3><p>${tr('Did groups move toward different embodied practices?','그룹들이 서로 다른 embodied practice로 이동했습니까?')}</p></div></div>`}
+function renderGroupAI(){return `<div class="hero"><h1>${tr('Group AI Dialogue','그룹 AI 대화')}</h1><p class="subtitle">${tr('Ask AI to deepen the group tension, not erase it.','AI에게 그룹 긴장을 지우지 말고 깊게 하도록 요청하세요.')}</p></div><div class="card">${stationSelect()}<div class="promptBox">${promptHtml('movement')}</div><button class="primary" onclick="copyPrompt('movement')">${tr('Copy Group Prompt','그룹 프롬프트 복사')}</button>${input('Paste AI group coaching here','AI 그룹 코칭 붙여넣기','groupAI','Paste questions and revision suggestions, not final answers.','최종 답이 아니라 질문과 수정 제안을 붙여넣으세요.')}</div>`}
+function renderFinal(){const t=text();return `<div class="hero"><h1>${tr('Final Group Synthesis + Presentation Card','최종 그룹 종합 + 발표 카드')}</h1><p class="subtitle">${tr('Synthesize text-world movement, contemporary meaning, and embodied participation.','본문 세계의 움직임, 오늘의 의미, embodied participation을 종합하세요.')}</p></div><div class="card">${stationSelect()}${scaffoldHtml(t)}${input('Final integrated group answer','최종 통합 그룹 답변','finalAnswer','Use the scaffold. Do not write a formula or guarantee detached from Wisdom genre and context.','스캐폴드를 사용하세요. 지혜문학의 장르와 문맥에서 떨어진 공식이나 보장을 쓰지 마세요.')}${input('Concrete embodied practice','구체적 embodied practice','embodiedPractice','Name one practice for class, community, work, family, suffering, speech, or love.','수업, 공동체, 일, 가정, 고난, 말, 사랑에서 실천할 하나를 명명하세요.',true)}</div><div class="card">${input('Presentation Card','발표 카드','galleryCard','Text / Wisdom category / Tension / Movement / Community reshaping / Practice','본문 / 지혜 범주 / 긴장 / 움직임 / 공동체 재형성 / 실천')}${input('One question for another group','다른 그룹에게 묻고 싶은 질문 하나','peerQuestion','What question should others ask us?','다른 그룹이 우리에게 어떤 질문을 해 주면 좋을까요?',true)}</div>`}
+function exportObj(){const t=text();const lang=state.lang;return {timestamp:new Date().toISOString(),course:DATA.meta.course,week:DATA.meta.week,topic:DATA.meta.topic,language:lang,selectedText:t.id,selectedRef:tr(t.refEn,t.refKo),route:get('classRoute')||'BH',student:{name:get('studentName'),id:get('studentId'),email:get('studentEmail')},group:{name:get('groupName'),members:get('members'),reader:get('reader'),scribe:get('scribe'),operator:get('operator'),presenter:get('presenter')},answers:{exegetical:get('firstExe'),hermeneutical:get('firstHer'),integrationMovement:get('firstMove'),revisionNotes:get('revisionNotes'),finalSynthesis:get('finalAnswer'),embodiedPractice:get('embodiedPractice'),presentationCard:get('galleryCard'),peerQuestion:get('peerQuestion')},reflections:{aiCoach:get('aiCoach'),aiMovement:get('aiMovement'),groupSimilar:get('groupSimilar'),groupDifferent:get('groupDifferent'),groupTension:get('groupTension'),groupAI:get('groupAI')},progress:{visited:[...state.visited],percent:document.getElementById('progressText').textContent},metadata:{exportType:'active-language-only',route:get('classRoute')||'BH',createdBy:'BH Week14 Wisdom Active App'}}}
+function download(name,text,type){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+async function submitToSheets(){const url=document.getElementById('scriptUrl')?.value.trim();if(!url){toast(tr('Paste Apps Script /exec URL first','먼저 Apps Script /exec URL을 붙여넣으세요'));return}localStorage.setItem(LS+':scriptUrl',url);const payload=exportObj();try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});toast(tr('Submitted. Check Google Sheet tab.','제출되었습니다. 구글시트 탭을 확인하세요.'))}catch(e){toast(tr('Submission failed. Download JSON backup.','제출 실패. JSON 백업을 다운로드하세요.'))}}
+function renderExport(){const obj=exportObj();const route=obj.route||'BH';const fname=`${DATA.meta.week}_${route}_${state.lang}.json`;return `<div class="hero"><h1>${tr('Submit + Download','제출 + 다운로드')}</h1><p class="subtitle">${tr('Student JSON export is active-language only and normalized.','학생 JSON 내보내기는 현재 언어만 포함하며 정규화되어 있습니다.')}</p></div><div class="card"><h3>${tr('Google Sheets Submission','구글시트 제출')}</h3><label>${tr('Apps Script Web App URL ending in /exec','/exec로 끝나는 Apps Script Web App URL')}</label><input id="scriptUrl" value="${esc(localStorage.getItem(LS+':scriptUrl')||'')}" placeholder="https://script.google.com/macros/s/.../exec"><button class="primary" onclick="submitToSheets()">${tr('Submit to Google Sheet','구글시트로 제출')}</button></div><div class="card"><h3>${tr('Backup Export','백업 내보내기')}</h3><div class="row"><button class="primary" onclick="download('${fname}', JSON.stringify(exportObj(),null,2),'application/json')">${tr('Download JSON','JSON 다운로드')}</button><button onclick="navigator.clipboard.writeText(JSON.stringify(exportObj(),null,2)).then(()=>toast(tr('Copied','복사됨')))">${tr('Copy JSON','JSON 복사')}</button><button onclick="window.print()">${tr('Print / PDF','인쇄 / PDF')}</button><button onclick="if(confirm(tr('Clear all saved work?','저장된 모든 작업을 지울까요?'))){Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k));location.reload()}">${tr('Reset','초기화')}</button></div><label>${tr('Download JSON Export Preview','JSON 내보내기 미리보기')}</label><textarea readonly style="min-height:420px">${esc(JSON.stringify(obj,null,2))}</textarea></div>`}
+function render(){renderChrome();let html='';if(state.active==='welcome')html=renderWelcome();if(state.active==='toolkit')html=renderToolkit();if(state.active==='station')html=renderStation();if(state.active==='first')html=renderFirst();if(state.active==='coach')html=renderCoach();if(state.active==='revision')html=renderRevision();if(state.active==='group')html=renderGroup();if(state.active==='tension')html=renderTension();if(state.active==='groupai')html=renderGroupAI();if(state.active==='final')html=renderFinal();if(state.active==='export')html=renderExport();let idx=navItems.findIndex(n=>n[0]===state.active);let prev=navItems[Math.max(0,idx-1)][0],next=navItems[Math.min(navItems.length-1,idx+1)][0];html+=`<div class="footerNav no-print"><button onclick="go('${prev}')">← ${tr('Previous','이전')}</button><button class="primary" onclick="go('${next}')">${tr('Next','다음')} →</button></div>`;document.getElementById('screen').innerHTML=html;updateProgress()}
+render();
+</script>
+</body>
+</html>
